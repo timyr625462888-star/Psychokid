@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PSYCHOKID — streetwear</title>
-<meta name="claude:search" content="Интернет-магазин уличной одежды PSYCHOKID: каталог худи, футболок, штанов и аксессуаров, корзина, связь через Telegram.">
+<meta name="claude:search" content="Интернет-магазин уличной одежды PSYCHOKID: каталог худи, футболок, штанов и аксессуаров, корзина, связь через Telegram. Владелец входит в свой аккаунт Claude и прямо на странице добавляет товары, загружает фото и правит тексты. Похоже на streetwear-лендинг с админ-панелью.">
 <style>
   :root{--bg:#0a0a0a;--fg:#f2f2f2;--acc:#c6ff00;--mut:#8a8a8a;--card:#141414;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -120,7 +120,7 @@
 <div id="modal"></div>
 <div id="toast"></div>
 
-<script type="application/json" id="state">{"hero":"Уличная одежда для тех, кто не вписывается. Лимитированные дропы, свободный крой, тяжёлый хлопок.","mq":"PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ ","socials":"Instagram · Telegram · TikTok","products":[{"id":1,"name":"Oversize Hoodie «Static»","cat":"Худи","price":89,"img":""},{"id":2,"name":"Tee «Mad Kid» Black","cat":"Футболки","price":39,"img":""},{"id":3,"name":"Tee «Glitch» White","cat":"Футболки","price":39,"img":""},{"id":4,"name":"Cargo Pants «Riot»","cat":"Штаны","price":99,"img":""},{"id":5,"name":"Zip Hoodie «Void»","cat":"Худи","price":95,"img":""},{"id":6,"name":"Cap PSYCHOKID","cat":"Аксессуары","price":29,"img":""},{"id":7,"name":"Beanie «Neon»","cat":"Аксессуары","price":25,"img":""},{"id":8,"name":"Sweatpants «Chaos»","cat":"Штаны","price":75,"img":""}]}</script>
+<script type="application/json" id="state">{"hero":"Уличная одежда для тех, кто не вписывается. Лимитированные дропы, свободный крой, тяжёлый хлопок.","mq":"PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ ","socials":"Instagram · Telegram · TikTok","products":[{"id":1796820909361,"name":"артем золотая мику выпадет?","cat":"Худи","price":671488,"img":"/_blob/a8048e1e2e5556dc08ae10b0644eb36e","hid":false}]}</script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -213,9 +213,15 @@ function editProduct(id){
     closeModal();renderAll();await persist();
   };
 }
-async function delProduct(id){
-  if(!confirm('Удалить товар?'))return;
-  S.products=S.products.filter(x=>x.id!=id);renderAll();await persist();
+function delProduct(id){
+  const p=S.products.find(x=>x.id==id);if(!p)return;
+  $('modal').innerHTML=`<form id="df"><h2 style="font-size:20px">Удалить товар?</h2><p style="color:var(--mut)">${esc(p.name)}</p>
+  <div class="btns"><button type="button" id="cx">Отмена</button><button class="checkout" id="ok">Удалить</button></div></form>`;
+  $('modal').classList.add('on');$('cx').onclick=closeModal;
+  $('df').onsubmit=async e=>{
+    e.preventDefault();
+    S.products=S.products.filter(x=>x.id!=id);closeModal();renderAll();await persist();
+  };
 }
 function editSite(){
   $('modal').innerHTML=`<form id="sf"><h2 style="font-size:20px">Тексты сайта</h2>
