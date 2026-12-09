@@ -3,8 +3,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PSYCHOKID</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,41 +15,87 @@
       font-family: Arial, sans-serif;
     }
     header {
-      padding: 35px 20px;
       text-align: center;
+      padding: 35px 15px;
       border-bottom: 1px solid #333;
     }
-    h1 {
-      font-size: 38px;
-      letter-spacing: 8px;
-      margin: 0;
-    }
+    h1 { font-size: 38px; letter-spacing: 8px; }
+    .subtitle { color: #888; letter-spacing: 4px; }
     #gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      padding: 15px;
+      gap: 8px;
+      padding: 12px;
     }
     #gallery img {
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
-      background: #171717;
     }
-    p {
-      text-align: center;
+    #message {
       color: #888;
+      text-align: center;
+      padding: 25px;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>PSYCHOKID</h1>
-    <p>PHOTO ARCHIVE</p>
+    <p class="subtitle">PHOTO ARCHIVE</p>
   </header>
+
   <main>
     <div id="gallery"></div>
-    <p>Галерея скоро откроется.</p>
+    <p id="message">Загружаем фотографии...</p>
   </main>
+
+  <script>
+    const SUPABASE_URL = "https://exfglnjsxvcpxcrufkku.supabase.co/rest/v1/";
+    const SUPABASE_KEY = "sb_publishable__fNY7zmRbqA3RYV1_XYJ8A_n18YEnZP";
+
+    const client = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function loadPhotos() {
+      const gallery = document.getElementById("gallery");
+      const message = document.getElementById("message");
+
+      const { data, error } = await client.storage
+        .from("Psychokid")
+        .list("", { limit: 100 });
+
+      if (error) {
+        message.textContent = "Не удалось загрузить фотографии.";
+        return;
+      }
+
+      const photos = data.filter(file => file.id);
+
+      if (!photos.length) {
+        message.textContent = "Фотографий пока нет.";
+        return;
+      }
+
+      message.textContent = "";
+
+      for (const photo of photos) {
+        const { data: signed, error: urlError } = await client.storage
+          .from("Psychokid")
+          .createSignedUrl(photo.name, 3600);
+
+        if (!urlError && signed?.signedUrl) {
+          const img = document.createElement("img");
+          img.src = signed.signedUrl;
+          img.alt = "PSYCHOKID photo";
+          gallery.appendChild(img);
+        }
+      }
+    }
+
+    loadPhotos();
+  </script>
 </body>
 </html>
