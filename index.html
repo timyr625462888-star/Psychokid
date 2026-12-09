@@ -1,115 +1,68 @@
-<a href="#about">О НАС</a>
-    <a href="#contacts">КОНТАКТЫ</a>
-  </nav>
+container.innerHTML = "";
 
-  <section class="hero">
-    <h2>NEW COLLECTION</h2>
-    <p>STYLE IS YOUR ATTITUDE.</p>
-    <a href="#catalog">СМОТРЕТЬ КАТАЛОГ</a>
-  </section>
+  products.filter(p => category === "all" || p.category === category)
+  .forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
 
-  <section class="catalog" id="catalog">
-    <h2>OUR PRODUCTS</h2>
-    <div class="products" id="products"></div>
-  </section>
+    const photo = document.createElement("div");
+    photo.className = "product-image";
 
-  <section class="about" id="about">
-    <h2>ABOUT PSYCHOKID</h2>
-    <p>
-      PSYCHOKID — одежда для тех, кто хочет
-      выражать свой стиль. Открывай коллекцию
-      и выбирай то, что тебе нравится.
-    </p>
-  </section>
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+    img.loading = "lazy";
+    photo.appendChild(img);
 
-  <footer id="contacts">
-    <h2>PSYCHOKID</h2>
-    <p>Есть вопросы? Напиши нам в Telegram.</p>
-    <a id="telegramLink" href="https://t.me/ВАШ_USERNAME">
-      TELEGRAM
-    </a>
-    <p>© 2026 PSYCHOKID STORE</p>
-  </footer>
+    if (product.tag) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = product.tag;
+      photo.appendChild(tag);
+    }
 
-  <script>
-    // ЗАМЕНИ НА СВОЮ TELEGRAM-ССЫЛКУ
-    const telegram = "https://t.me/ВАШ_USERNAME";
+    const info = document.createElement("div");
+    info.className = "product-info";
 
-    // ТВОИ ТОВАРЫ
-    const products = [
-      {
-        name: "PSYCHOKID T-SHIRT",
-        description: "Футболка из новой коллекции",
-        price: "25 €",
-        image: "https://placehold.co/600x750/222222/ffffff?text=T-SHIRT"
-      },
-      {
-        name: "BLACK HOODIE",
-        description: "Чёрное худи PSYCHOKID",
-        price: "55 €",
-        image: "https://placehold.co/600x750/333333/ffffff?text=HOODIE"
-      },
-      {
-        name: "STREET PANTS",
-        description: "Широкие streetwear штаны",
-        price: "45 €",
-        image: "https://placehold.co/600x750/444444/ffffff?text=PANTS"
-      },
-      {
-        name: "OVERSIZE TEE",
-        description: "Oversize футболка",
-        price: "30 €",
-        image: "https://placehold.co/600x750/555555/ffffff?text=OVERSIZE"
-      },
-      {
-        name: "ZIP HOODIE",
-        description: "Худи на молнии",
-        price: "60 €",
-        image: "https://placehold.co/600x750/222222/ffffff?text=ZIP+HOODIE"
-      },
-      {
-        name: "PSYCHOKID CAP",
-        description: "Кепка с логотипом",
-        price: "20 €",
-        image: "https://placehold.co/600x750/444444/ffffff?text=CAP"
-      }
-    ];
+    const name = document.createElement("h3");
+    name.className = "product-name";
+    name.textContent = product.name;
 
-    document.getElementById("telegramLink").href = telegram;
+    const desc = document.createElement("p");
+    desc.className = "product-desc";
+    desc.textContent = product.description;
 
-    const container = document.getElementById("products");
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
 
-    products.forEach(function(product) {
-      const card = document.createElement("article");
-      card.className = "product";
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = product.price;
 
-      const img = document.createElement("img");
-      img.src = product.image;
-      img.alt = product.name;
-      img.loading = "lazy";
+    const buy = document.createElement("a");
+    buy.className = "buy";
+    buy.href = telegram;
+    buy.target = "_blank";
+    buy.rel = "noopener noreferrer";
+    buy.textContent = "ORDER ↗";
 
-      const name = document.createElement("h3");
-      name.textContent = product.name;
+    bottom.append(price, buy);
+    info.append(name, desc, bottom);
+    card.append(photo, info);
+    container.appendChild(card);
+  });
+}
 
-      const description = document.createElement("p");
-      description.className = "description";
-      description.textContent = product.description;
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    renderProducts(button.dataset.category);
+  });
+});
 
-      const price = document.createElement("span");
-      price.className = "price";
-      price.textContent = product.price;
-
-      const button = document.createElement("a");
-      button.className = "order";
-      button.href = telegram;
-      button.target = "_blank";
-      button.rel = "noopener noreferrer";
-      button.textContent = "ЗАКАЗАТЬ В TELEGRAM";
-
-      card.append(img, name, description, price, button);
-      container.appendChild(card);
-    });
-  </script>
+renderProducts("all");
+</script>
 
 </body>
 </html>
