@@ -1,108 +1,129 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PSYCHOKID</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #000;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      text-align: center;
-      padding: 35px 15px;
-      border-bottom: 1px solid #333;
-    }
-    h1 {
-      font-size: 38px;
-      letter-spacing: 8px;
-      margin: 0;
-    }
-    .subtitle {
-      color: #888;
-      letter-spacing: 4px;
-    }
-    #gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
-      padding: 12px;
-    }
-    #gallery img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      background: #171717;
-    }
-    #message {
-      color: #888;
-      text-align: center;
-      padding: 25px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>PSYCHOKID</h1>
-    <p class="subtitle">PHOTO ARCHIVE</p>
-  </header>
+body {
+  background: #f5f5f5;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
 
-  <main>
-    <div id="gallery"></div>
-    <p id="message">Загружаем фотографии...</p>
-  </main>
+header {
+  background: #080808;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
 
-  <script>
-    const SUPABASE_URL = "https://exfglnjsxvcpxcrufkku.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_0AWifltGHp8LlwGgG2CIIg_2WvrCw4i";
+header h1 {
+  font-size: 30px;
+  letter-spacing: 5px;
+}
 
-    const client = supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+header p {
+  margin-top: 9px;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
 
-    async function loadPhotos() {
-      const gallery = document.getElementById("gallery");
-      const message = document.getElementById("message");
+nav {
+  background: #171717;
+  padding: 14px;
+  text-align: center;
+}
 
-      const { data, error } = await client.storage
-        .from("Psychokid")
-        .list("gallery", { limit: 100 });
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 13px;
+}
 
-      if (error) {
-        message.textContent = "Не удалось загрузить фотографии.";
-        return;
-      }
+.hero {
+  background: #dedede;
+  padding: 65px 20px;
+  text-align: center;
+}
 
-      const photos = data.filter(file => file.id);
+.hero h2 {
+  font-size: 34px;
+  letter-spacing: 2px;
+}
 
-      if (!photos.length) {
-        message.textContent = "Фотографий пока нет.";
-        return;
-      }
+.hero p {
+  margin-top: 12px;
+  color: #555;
+}
 
-      message.textContent = "";
+.catalog {
+  padding: 35px 18px;
+  max-width: 1100px;
+  margin: auto;
+}
 
-      for (const photo of photos) {
-        const { data: signed } = await client.storage
-          .from("Psychokid")
-          .createSignedUrl("gallery/" + photo.name, 3600);
+.catalog h2 {
+  text-align: center;
+  margin-bottom: 28px;
+  letter-spacing: 3px;
+}
 
-        if (signed?.signedUrl) {
-          const img = document.createElement("img");
-          img.src = signed.signedUrl;
-          img.alt = "PSYCHOKID photo";
-          gallery.appendChild(img);
-        }
-      }
-    }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
 
-    loadPhotos();
-  </script>
-</body>
-</html>
+.product {
+  background: white;
+  padding-bottom: 18px;
+}
+
+.product img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  background: #ddd;
+}
+
+.product h3 {
+  font-size: 17px;
+  margin: 15px 14px 7px;
+}
+
+.product p {
+  color: #777;
+  font-size: 13px;
+  margin: 0 14px 12px;
+}
+
+.price {
+  display: block;
+  margin: 0 14px 15px;
+  font-weight: bold;
+}
+
+.order {
+  display: block;
+  background: #080808;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 13px;
+  margin: 0 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.order:hover {
+  background: #444;
+}
+
+footer {
+  background: #080808;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+}
+
+footer a {
+  color: white;
+}
