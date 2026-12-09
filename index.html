@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYCHOKID — streetwear</title>
+<style>
+  :root{--bg:#0a0a0a;--fg:#f2f2f2;--acc:#c6ff00;--mut:#8a8a8a;--card:#141414}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'Helvetica Neue',Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(10,10,10,.9);backdrop-filter:blur(8px);border-bottom:1px solid #222}
+  .logo{font-weight:900;letter-spacing:.25em;font-size:22px}
+  .logo span{color:var(--acc)}
+  nav{display:flex;gap:24px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.1em}
+  button{cursor:pointer;font:inherit}
+  .cartbtn{background:var(--acc);color:#000;border:0;padding:10px 16px;font-weight:700}
+  .hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;background:radial-gradient(circle at 80% 30%,#1d2a00,transparent 50%)}
+  .hero h1{font-size:clamp(48px,13vw,170px);font-weight:900;line-height:.9;letter-spacing:-.02em}
+  .hero h1 em{color:var(--acc);font-style:normal}
+  .hero p{margin:24px 0;color:var(--mut);max-width:480px}
+  .cta{display:inline-block;width:fit-content;background:var(--fg);color:#000;padding:16px 36px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+  .cta:hover{background:var(--acc)}
+  .marquee{overflow:hidden;white-space:nowrap;background:var(--acc);color:#000;font-weight:900;padding:10px 0}
+  .marquee div{display:inline-block;animation:m 20s linear infinite}
+  @keyframes m{to{transform:translateX(-50%)}}
+  section{padding:70px 5vw}
+  h2{font-size:32px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
+  .filters{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+  .filters button{background:none;color:var(--fg);border:1px solid #333;padding:8px 18px;text-transform:uppercase;font-size:13px}
+  .filters button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .card{background:var(--card);padding-bottom:16px}
+  .img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:rgba(255,255,255,.12)}
+  .card h3{padding:14px 14px 4px;font-size:15px;text-transform:uppercase}
+  .card .row{display:flex;justify-content:space-between;align-items:center;padding:0 14px}
+  .card select{background:#222;color:#fff;border:0;padding:6px;margin:8px 14px 0}
+  .price{color:var(--acc);font-weight:700}
+  .add{background:none;border:1px solid var(--fg);color:var(--fg);padding:6px 12px}
+  .add:hover{background:var(--acc);color:#000;border-color:var(--acc)}
+  #cart{position:fixed;top:0;right:-420px;width:min(420px,100%);height:100%;background:#111;z-index:20;padding:24px;transition:.3s;display:flex;flex-direction:column;border-left:1px solid #333}
+  #cart.open{right:0}
+  #items{flex:1;overflow:auto}
+  .item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;font-size:14px}
+  .item button{background:none;border:0;color:var(--mut)}
+  .total{font-size:20px;font-weight:700;margin:16px 0}
+  .close{align-self:flex-end;background:none;border:0;color:#fff;font-size:24px}
+  .checkout{background:var(--acc);border:0;padding:16px;font-weight:700;text-transform:uppercase}
+  form{display:grid;gap:10px;max-width:480px}
+  input,textarea{background:var(--card);border:1px solid #333;color:#fff;padding:14px}
+  footer{padding:40px 5vw;border-top:1px solid #222;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
 
+<header>
+  <a href="#" class="logo">PSYCHO<span>KID</span></a>
+  <nav>
+    <a href="#shop">Каталог</a>
+    <a href="#contact">Контакты</a>
+    <button class="cartbtn" onclick="toggleCart()">Корзина (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>PSYCHO<em>KID</em></h1>
+  <p>Уличная одежда для тех, кто не вписывается. Лимитированные дропы, свободный крой, тяжёлый хлопок.</p>
+  <a href="#shop" class="cta">Смотреть дроп</a>
+</div>
+
+<div class="marquee"><div>PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ PSYCHOKID ✦ NEW DROP ✦ LIMITED ✦ </div></div>
+
+<section id="shop">
+  <h2>Каталог</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="contact">
+  <h2>Связаться с нами</h2>
+  <form onsubmit="event.preventDefault();alert('Спасибо! Мы свяжемся с вами.');this.reset()">
+    <input placeholder="Имя" required>
+    <input type="email" placeholder="Email" required>
+    <textarea rows="4" placeholder="Сообщение"></textarea>
+    <button class="checkout">Отправить</button>
+  </form>
+</section>
+
+<footer>
+  <span>© 2026 PSYCHOKID. Все права защищены.</span>
+  <span>Instagram · Telegram · TikTok</span>
+</footer>
+
+<aside id="cart">
+  <button class="close" onclick="toggleCart()">×</button>
+  <h2>Корзина</h2>
+  <div id="items"></div>
+  <div class="total">Итого: <span id="total">0</span> €</div>
+  <button class="checkout" onclick="order()">Оформить заказ</button>
+</aside>
+
+<script>
+const products=[
+  {id:1,name:'Oversize Hoodie «Static»',cat:'Худи',price:89,icon:'H'},
+  {id:2,name:'Tee «Mad Kid» Black',cat:'Футболки',price:39,icon:'T'},
+  {id:3,name:'Tee «Glitch» White',cat:'Футболки',price:39,icon:'T'},
+  {id:4,name:'Cargo Pants «Riot»',cat:'Штаны',price:99,icon:'P'},
+  {id:5,name:'Zip Hoodie «Void»',cat:'Худи',price:95,icon:'H'},
+  {id:6,name:'Cap PSYCHOKID',cat:'Аксессуары',price:29,icon:'C'},
+  {id:7,name:'Beanie «Neon»',cat:'Аксессуары',price:25,icon:'B'},
+  {id:8,name:'Sweatpants «Chaos»',cat:'Штаны',price:75,icon:'P'}
+];
+let cart=JSON.parse(localStorage.getItem('pk_cart')||'[]'),cat='Все';
+const cats=['Все',...new Set(products.map(p=>p.cat))];
+
+function renderFilters(){
+  filters.innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderFilters();renderGrid()">${c}</button>`).join('');
+}
+function renderGrid(){
+  grid.innerHTML=products.filter(p=>cat=='Все'||p.cat==cat).map(p=>`
+  <div class="card">
+    <div class="img">${p.icon}</div>
+    <h3>${p.name}</h3>
+    <select id="s${p.id}"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+    <div class="row" style="margin-top:12px"><span class="price">${p.price} €</span>
+    <button class="add" onclick="add(${p.id})">В корзину</button></div>
+  </div>`).join('');
+}
+function add(id){
+  const p=products.find(x=>x.id==id),size=document.getElementById('s'+id).value;
+  cart.push({...p,size});save();document.getElementById('cart').classList.add('open');
+}
+function remove(i){cart.splice(i,1);save()}
+function save(){localStorage.setItem('pk_cart',JSON.stringify(cart));renderCart()}
+function renderCart(){
+  count.textContent=cart.length;
+  items.innerHTML=cart.map((c,i)=>`<div class="item"><span>${c.name} (${c.size})</span><span>${c.price} € <button onclick="remove(${i})">✕</button></span></div>`).join('')||'<p style="color:#888">Пока пусто</p>';
+  total.textContent=cart.reduce((s,c)=>s+c.price,0);
+}
+function toggleCart(){document.getElementById('cart').classList.toggle('open')}
+function order(){
+  if(!cart.length)return alert('Корзина пуста');
+  alert('Заказ принят! Подключите оплату (Stripe/PayPal) — см. инструкцию.');
+  cart=[];save();toggleCart();
+}
+renderFilters();renderGrid();renderCart();
+</script>
+</body>
+</html>
